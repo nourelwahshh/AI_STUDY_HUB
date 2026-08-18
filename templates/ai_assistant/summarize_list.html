@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Summarize Notes{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="fa-solid fa-file-lines"></i> Summarize Notes</h3>
+    <a href="{% url 'ai_assistant:home' %}" class="btn btn-outline-secondary">Back to AI Assistant</a>
+</div>
+
+<div class="row g-3">
+    {% for note in notes %}
+    <div class="col-md-6">
+        <div class="card h-100 p-3">
+            <h5>{{ note.title }}</h5>
+            <p class="text-muted small mb-2">{{ note.content|truncatewords:20 }}</p>
+
+            {% if note.ai_summary %}
+            <div class="border rounded p-2 mb-2" style="background: var(--bg);">
+                <div class="small text-muted mb-1">
+                    <i class="fa-solid fa-sparkles"></i> AI Summary &middot; updated {{ note.ai_summary.updated_at|timesince }} ago
+                </div>
+                <div style="white-space: pre-wrap;">{{ note.ai_summary.summary_text }}</div>
+            </div>
+            {% else %}
+            <p class="text-muted small fst-italic">No summary generated yet.</p>
+            {% endif %}
+
+            <form method="post" action="{% url 'ai_assistant:summarize_note' note.pk %}" class="mt-auto">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-primary">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    {% if note.ai_summary %}Regenerate Summary{% else %}Generate Summary{% endif %}
+                </button>
+                <a href="{% url 'notes:note_detail' note.pk %}" class="btn btn-sm btn-outline-secondary">View Note</a>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">You don't have any notes yet. <a href="{% url 'notes:note_create' %}">Add one</a> to get started.</p>
+    {% endfor %}
+</div>
+{% endblock %}

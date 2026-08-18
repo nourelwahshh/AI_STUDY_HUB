@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}AI Study Hub{% endblock %}
+
+{% block guest_content %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+<div class="landing-page">
+
+    <!-- Navbar -->
+    <nav class="landing-navbar">
+        <div class="brand">
+            <div class="brand-icon">AI</div>
+            <span>AI Study Hub</span>
+        </div>
+
+        <div class="nav-actions">
+            <a href="{% url 'accounts:login' %}" class="signin-btn">
+                Sign In
+            </a>
+
+            <a href="{% url 'accounts:register' %}" class="get-started-btn">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <h1>
+                Turn study chaos into a clear, trackable plan.
+            </h1>
+
+            <p>
+                Tasks, notes, resources and an AI study assistant —
+                all in one place, built to help you stay consistent
+                and actually finish what you start.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'accounts:register' %}" class="primary-btn">
+                    Create your free account
+                </a>
+
+                <a href="{% url 'accounts:login' %}" class="secondary-btn">
+                    I already have an account
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features -->
+    <section class="features-section">
+
+        <div class="section-heading">
+
+            <h2>
+                Everything you need to stay on track
+            </h2>
+
+            <p>
+                Built for students who want structure without the overhead.
+            </p>
+
+        </div>
+
+
+        <div class="features-grid">
+
+            <!-- Study Planner -->
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <h3>Study Planner</h3>
+
+                <p>
+                    Create, prioritize and track tasks with due dates
+                    and live progress status.
+                </p>
+
+            </div>
+
+
+            <!-- Notes -->
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+
+                <h3>Notes</h3>
+
+                <p>
+                    Capture and organize notes into categories
+                    so nothing gets lost.
+                </p>
+
+            </div>
+
+
+            <!-- AI Assistant -->
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <h3>AI Assistant</h3>
+
+                <p>
+                    Get quick explanations and study help powered
+                    by AI, right when you need it.
+                </p>
+
+            </div>
+
+
+            <!-- Study Streaks -->
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <h3>Study Streaks</h3>
+
+                <p>
+                    Stay motivated with streak tracking and an
+                    at-a-glance dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta-section">
+
+        <h2>
+            Ready to get organized?
+        </h2>
+
+        <p>
+            It only takes a minute to create your account.
+        </p>
+
+        <a href="{% url 'accounts:register' %}" class="primary-btn">
+            Sign Up Free
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        © 2026 AI Study Hub. All rights reserved.
+    </footer>
+
+</div>
+
+{% endblock %}

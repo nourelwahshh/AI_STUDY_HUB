@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Resources{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="fa-solid fa-book"></i> Resources</h3>
+    <a href="{% url 'resources:resource_create' %}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Resource</a>
+</div>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-6 position-relative">
+        <input type="text" id="liveSearchInput" data-endpoint="{% url 'resources:resource_search_api' %}" data-detail-url="/resources/__ID__/edit/" data-empty-label="No resources found" class="form-control" placeholder="Live search resources by title...">
+        <div id="liveSearchResults" class="list-group position-absolute w-100 shadow-sm d-none" style="z-index:1000;"></div>
+    </div>
+    <div class="col-md-6">
+        <form method="get" class="d-flex gap-2">
+            <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search title/description...">
+            <select name="type" class="form-select">
+                <option value="">All Types</option>
+                {% for value, label in type_choices %}
+                <option value="{{ value }}" {% if resource_type == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-outline-primary">Go</button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% for resource in page_obj %}
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h5 class="mb-1">{{ resource.title }}</h5>
+            <span class="badge bg-info text-dark align-self-start mb-2">{{ resource.get_resource_type_display }}</span>
+            {% if resource.description %}
+            <p class="text-muted small mb-2">{{ resource.description|truncatewords:15 }}</p>
+            {% endif %}
+            <a href="{{ resource.link }}" target="_blank" rel="noopener" class="small mb-3">
+                <i class="fa-solid fa-up-right-from-square"></i> Open link
+            </a>
+            <div class="mt-auto d-flex gap-2">
+                <a href="{% url 'resources:resource_update' resource.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a href="{% url 'resources:resource_delete' resource.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No resources found. Start by adding one!</p>
+    {% endfor %}
+</div>
+
+{% include "partials/pagination.html" %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/search.js' %}"></script>
+{% endblock %}

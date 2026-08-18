@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ conversation.title }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0"><i class="fa-solid fa-robot"></i> {{ conversation.title }}</h5>
+    <a href="{% url 'ai_assistant:chat_list' %}" class="btn btn-outline-secondary btn-sm">All Conversations</a>
+</div>
+
+<div class="card p-3 mb-3" style="min-height: 400px; max-height: 60vh; overflow-y: auto;" id="chatBox">
+    {% for msg in chat_messages %}
+    <div class="d-flex mb-3 {% if msg.role == 'user' %}justify-content-end{% endif %}">
+        <div class="p-2 px-3 rounded-3 {% if msg.role == 'user' %}bg-primary text-white{% else %}border{% endif %}" style="max-width: 75%; white-space: pre-wrap;">
+            {{ msg.content }}
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Ask me anything about your studies — I can explain concepts, help you plan, or answer questions.</p>
+    {% endfor %}
+</div>
+
+<form method="post" class="d-flex gap-2">
+    {% csrf_token %}
+    <input type="text" name="message" class="form-control" placeholder="Type your message..." autofocus required>
+    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send</button>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const box = document.getElementById("chatBox");
+    if (box) box.scrollTop = box.scrollHeight;
+</script>
+{% endblock %}

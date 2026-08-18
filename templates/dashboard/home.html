@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Welcome back, {{ user.first_name|default:user.username }} 👋</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="text-muted small">Total Tasks</div>
+            <div class="fs-3 fw-bold">{{ total_tasks }}</div>
+            <i class="fa-solid fa-list-check text-primary"></i>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="text-muted small">Total Notes</div>
+            <div class="fs-3 fw-bold">{{ total_notes }}</div>
+            <i class="fa-solid fa-note-sticky text-success"></i>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="text-muted small">Total Resources</div>
+            <div class="fs-3 fw-bold">{{ total_resources }}</div>
+            <i class="fa-solid fa-book text-warning"></i>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="text-muted small">Pending Tasks</div>
+            <div class="fs-3 fw-bold">{{ pending_tasks }}</div>
+            <i class="fa-solid fa-hourglass-half text-danger"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h6>Task Completion</h6>
+            <canvas id="taskChart" height="180"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h6>Tasks by Priority</h6>
+            <canvas id="priorityChart" height="180"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h6>Upcoming Tasks</h6>
+            {% if upcoming_tasks %}
+            <ul class="list-group list-group-flush">
+                {% for task in upcoming_tasks %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ task.title }}
+                    <span class="badge bg-secondary">{{ task.due_date }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-muted mb-0">No upcoming tasks. 🎉</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h6>Recent Activity</h6>
+            {% if recent_activity %}
+            <ul class="list-group list-group-flush">
+                {% for activity in recent_activity %}
+                <li class="list-group-item">
+                    <i class="fa-solid fa-circle-dot text-primary small"></i>
+                    {{ activity.description }}
+                    <span class="text-muted small d-block">{{ activity.created_at|timesince }} ago</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-muted mb-0">No recent activity yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch("{% url 'dashboard:chart_data_api' %}")
+    .then(r => r.json())
+    .then(data => {
+        new Chart(document.getElementById('taskChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Pending'],
+                datasets: [{ data: [data.tasks.completed, data.tasks.pending], backgroundColor: ['#10b981', '#f59e0b'] }]
+            }
+        });
+        new Chart(document.getElementById('priorityChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Low', 'Medium', 'High'],
+                datasets: [{ label: 'Tasks', data: [data.priority.low, data.priority.medium, data.priority.high], backgroundColor: ['#10b981', '#f59e0b', '#ef4444'] }]
+            },
+            options: { plugins: { legend: { display: false } } }
+        });
+    });
+</script>
+{% endblock %}

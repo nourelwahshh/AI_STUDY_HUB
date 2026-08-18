@@ -1,0 +1,378 @@
+/* =========================
+   AI Study Hub - Home Page
+   ========================= */
+
+.landing-page {
+    min-height: 100vh;
+    background: #f8f9fc;
+    color: #1f2340;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   Navbar
+   ========================= */
+
+.landing-navbar {
+    width: 100%;
+    min-height: 64px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #ececf3;
+    box-sizing: border-box;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.brand-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #8b5cf6, #6d4de8);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.signin-btn,
+.get-started-btn {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 7px;
+    transition: 0.2s ease;
+}
+
+.signin-btn {
+    color: #34364d;
+    background: #ffffff;
+    border: 1px solid #dedfea;
+}
+
+.signin-btn:hover {
+    background: #f5f4fa;
+}
+
+.get-started-btn {
+    color: white;
+    background: #7655e8;
+}
+
+.get-started-btn:hover {
+    background: #6544d5;
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   Hero
+   ========================= */
+
+.hero-section {
+    min-height: 365px;
+    padding: 75px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(112, 82, 226, 0.35),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #19143f,
+            #211950,
+            #151238
+        );
+}
+
+.hero-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero-content h1 {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    max-width: 610px;
+    margin: 0 auto 28px;
+    color: #c9c7dc;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.primary-btn {
+    background: #7857e8;
+    color: white;
+    border: 1px solid #7857e8;
+}
+
+.primary-btn:hover {
+    background: #6846d7;
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    color: #ffffff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================
+   Features
+   ========================= */
+
+.features-section {
+    padding: 55px 7%;
+    background: #f8f9fc;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    margin: 0 0 10px;
+    color: #20233d;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #85879a;
+    font-size: 12px;
+}
+
+.features-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.feature-card {
+    min-height: 155px;
+    padding: 22px 18px;
+    background: #ffffff;
+    border: 1px solid #e9e9f0;
+    border-radius: 9px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 16px rgba(31, 35, 64, 0.035);
+    transition: 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(31, 35, 64, 0.08);
+}
+
+.feature-icon {
+    width: 31px;
+    height: 31px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0ecff;
+    color: #7655e8;
+    font-size: 13px;
+}
+
+.feature-card h3 {
+    margin: 0 0 8px;
+    color: #282b43;
+    font-size: 13px;
+}
+
+.feature-card p {
+    margin: 0;
+    color: #85879a;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   CTA
+   ========================= */
+
+.cta-section {
+    padding: 55px 20px;
+    text-align: center;
+    background: #f8f9fc;
+}
+
+.cta-section h2 {
+    margin: 0 0 10px;
+    color: #20233d;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.cta-section p {
+    margin: 0 0 20px;
+    color: #85879a;
+    font-size: 12px;
+}
+
+
+/* =========================
+   Footer
+   ========================= */
+
+.landing-footer {
+    padding: 20px;
+    text-align: center;
+    color: #9a9bad;
+    font-size: 10px;
+    background: #f8f9fc;
+    border-top: 1px solid #e8e8ef;
+}
+
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 850px) {
+
+    .landing-navbar {
+        padding: 0 5%;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-section {
+        min-height: 400px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .landing-navbar {
+        padding: 12px 5%;
+        min-height: 60px;
+    }
+
+    .brand {
+        font-size: 14px;
+    }
+
+    .brand-icon {
+        width: 27px;
+        height: 27px;
+    }
+
+    .signin-btn,
+    .get-started-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .hero-section {
+        min-height: 450px;
+        padding: 55px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .features-section {
+        padding: 45px 5%;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: auto;
+    }
+
+    .cta-section {
+        padding: 45px 20px;
+    }
+}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="fa-solid fa-robot"></i> AI Assistant</h3>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5><i class="fa-solid fa-file-lines text-primary"></i> Summarize Notes</h5>
+            <p class="text-muted">
+                Turn any note into a short, clear bullet-point summary using AI.
+                {{ notes_with_summary }} note{{ notes_with_summary|pluralize }} summarized so far.
+            </p>
+            <a href="{% url 'ai_assistant:summarize_list' %}" class="btn btn-primary mt-auto">
+                Open Note Summarizer
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5><i class="fa-solid fa-comments text-primary"></i> Chat Assistant</h5>
+            <p class="text-muted">
+                Ask the AI study assistant questions, get explanations, or plan your study session.
+            </p>
+            <a href="{% url 'ai_assistant:chat_list' %}" class="btn btn-primary mt-auto">
+                Open Chat Assistant
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if conversations %}
+<h6 class="mt-4">Recent conversations</h6>
+<ul class="list-group">
+    {% for c in conversations %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <a href="{% url 'ai_assistant:chat_detail' c.pk %}" class="text-decoration-none">{{ c.title }}</a>
+        <span class="text-muted small">{{ c.updated_at|timesince }} ago</span>
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

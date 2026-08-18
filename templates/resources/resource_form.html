@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h3 class="mb-4">{{ title }}</h3>
+<div class="card p-4" style="max-width:640px;">
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            {{ form.title }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            {{ form.description }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Link</label>
+            {{ form.link }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Resource Type</label>
+            {{ form.resource_type }}
+        </div>
+        <button type="submit" class="btn btn-primary">Save Resource</button>
+        <a href="{% url 'resources:resource_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
